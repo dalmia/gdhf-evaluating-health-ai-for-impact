@@ -77,13 +77,12 @@ def noora():
     serif = "Gelasio,Georgia,serif"
     cards = []
     for bg, ac, L, n, ms in cols:
-        sub = f'<div style="font:600 26px/1.3 {serif};color:{ac};margin-top:22px;">Early signals we can track without waiting for the RCT</div>' if L == "L3" else ""
         mets = "".join(f'''<div style="display:flex;flex-direction:column;gap:6px;"><div style="font:700 32px/1.2 {serif};color:#ffffff;">{a}</div><div style="font:400 27px/1.3 {serif};color:#e9e4d8;">{b}</div></div>''' for a, b in ms)
         cards.append(f'''<div style="background:{bg};border-top:14px solid {ac};padding:40px 40px 44px;display:flex;flex-direction:column;color:#f3efe6;">
       <div style="font:700 30px/1 'IBM Plex Sans',sans-serif;color:{ac};">{L}</div>
       <div style="font:700 48px/1.1 {serif};margin-top:24px;color:#ffffff;">{n}</div>
       <div style="height:5px;background:{ac};opacity:.6;margin:24px -12px 0;"></div>
-      {sub}<div style="display:flex;flex-direction:column;gap:20px;margin-top:24px;">{mets}</div></div>''')
+      <div style="display:flex;flex-direction:column;gap:20px;margin-top:24px;">{mets}</div></div>''')
     body = f'''  <div style="{H}">Noora Health</div>
   <div style="flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px;">{"".join(cards)}</div>'''
     notes = "Same four levels, filled in with what Noora measures. Optional numbers to say aloud (Q1 2026 audit): missed escalations 10%, 10K+ messages a day, draft acceptance 71% Indonesia / 8% Bangladesh, queries per caregiver +33% Bangladesh. Neonatal RCT planned with Stanford Impact Labs."
@@ -190,21 +189,23 @@ def why_fail():
 
 def framework():
     # master-deck design (dark columns, serif), rebuilt as crisp HTML
-    cols = [("#1f2b4a", "#c49a3c", "L1", "Model<br>Evaluation", "Does the AI system perform as intended?", "AI Engineers<br>Domain Experts"),
-            ("#233a2d", "#5fae7e", "L2", "Product<br>Evaluation", "Does the overall product engage and retain users?", "Product Managers<br>Data Scientists"),
-            ("#361d3a", "#b07cc6", "L3", "User<br>Evaluation", "Does product usage change how users are thinking, feeling, and behaving?", "Behavioural Scientists<br>UX Researchers"),
-            ("#3a1f14", "#d97a4a", "L4", "Impact<br>Evaluation", "Does product usage improve development outcomes?", "Economists<br>Impact Researchers")]
+    cols = [("#1f2b4a", "#c49a3c", "L1", "Model<br>Evaluation", "Does the AI system perform as intended?", "Tracked: every change"),
+            ("#233a2d", "#5fae7e", "L2", "Product<br>Evaluation", "Does the overall product engage and retain users?", "Tracked: weekly"),
+            ("#361d3a", "#b07cc6", "L3", "User<br>Evaluation", "Does product usage change how users are thinking, feeling, and behaving?", "Tracked: monthly"),
+            ("#3a1f14", "#d97a4a", "L4", "Impact<br>Evaluation", "Does product usage improve development outcomes?", "Tracked: years (RCT)")]
     serif = "Gelasio,Georgia,serif"
     cards = []
     for k, (bg, ac, L, n, q, o) in enumerate(cols):
         cards.append(f'''<div style="background:{bg};border-top:14px solid {ac};padding:44px 44px 48px;display:flex;flex-direction:column;color:#f3efe6;">
       <div style="font:700 30px/1 'IBM Plex Sans',sans-serif;color:{ac};">{L}</div>
-      <div style="font:700 60px/1.12 {serif};margin-top:70px;">{n}</div>
-      <div style="height:5px;background:{ac};opacity:.6;margin:56px -12px 0;"></div>
-      <div style="font:400 36px/1.3 {serif};margin-top:64px;color:#f3efe6;">{q}</div>
-      <div style="margin-top:auto;font:400 30px/1.35 {serif};color:{ac};">{o}</div></div>''')
+      <div style="font:700 60px/1.12 {serif};margin-top:48px;">{n}</div>
+      <div style="height:5px;background:{ac};opacity:.6;margin:40px -12px 0;"></div>
+      <div style="font:400 36px/1.3 {serif};margin-top:44px;color:#f3efe6;">{q}</div>
+      {('<div style="font:600 30px/1.3 '+serif+';margin-top:28px;color:'+ac+';">Early signals we can track without waiting for the RCT</div>') if L == "L3" else ""}
+      <div style="margin-top:auto;padding-top:28px;font:400 30px/1.35 {serif};color:{ac};">{o}</div></div>''')
     body = f'''  <div style="{H}">The 4-Level Evaluation Framework</div>
-  <div style="flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px;">{"".join(cards)}</div>'''
+  <div style="flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px;">{"".join(cards)}</div>
+  <div style="font:400 30px/1 Gelasio,Georgia,serif;color:#495057;">Read more: <a href="https://eval.playbook.org.ai/" target="_blank" style="color:#003366;font-weight:700;text-decoration:underline;">eval.playbook.org.ai</a></div>'''
     return sec("The 4-Level Evaluation Framework", "One line per level. Different levels, different disciplines.", BG.replace("gap:56px;", "gap:44px;"), body)
 
 
