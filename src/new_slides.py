@@ -77,12 +77,13 @@ def noora():
     serif = "Gelasio,Georgia,serif"
     cards = []
     for bg, ac, L, n, ms in cols:
+        sub = f'<div style="font:600 26px/1.3 {serif};color:{ac};margin-top:22px;">Early signals we can track without waiting for the RCT</div>' if L == "L3" else ""
         mets = "".join(f'''<div style="display:flex;flex-direction:column;gap:6px;"><div style="font:700 32px/1.2 {serif};color:#ffffff;">{a}</div><div style="font:400 27px/1.3 {serif};color:#e9e4d8;">{b}</div></div>''' for a, b in ms)
         cards.append(f'''<div style="background:{bg};border-top:14px solid {ac};padding:40px 40px 44px;display:flex;flex-direction:column;color:#f3efe6;">
       <div style="font:700 30px/1 'IBM Plex Sans',sans-serif;color:{ac};">{L}</div>
       <div style="font:700 48px/1.1 {serif};margin-top:24px;color:#ffffff;">{n}</div>
       <div style="height:5px;background:{ac};opacity:.6;margin:24px -12px 0;"></div>
-      <div style="display:flex;flex-direction:column;gap:20px;margin-top:24px;">{mets}</div></div>''')
+      {sub}<div style="display:flex;flex-direction:column;gap:20px;margin-top:24px;">{mets}</div></div>''')
     body = f'''  <div style="{H}">Noora Health</div>
   <div style="flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px;">{"".join(cards)}</div>'''
     notes = "Same four levels, filled in with what Noora measures. Optional numbers to say aloud (Q1 2026 audit): missed escalations 10%, 10K+ messages a day, draft acceptance 71% Indonesia / 8% Bangladesh, queries per caregiver +33% Bangladesh. Neonatal RCT planned with Stanford Impact Labs."

@@ -130,16 +130,18 @@ order = [
     P.s11a(SN['11a Define the test']), P.s11(SN['11 Tool call single turn']), P.s12(SN['12 Tool call multi-turn']),
     P.s13(SN['13 Free text']), P.s14(SN['14 Manual review']), P.s15(SN['15 LLM judge']),
     P.s15a(SN['15a Judge passes']), P.s15b(SN['15b Judge fails']),
-    P.s16(SN['16 Many ways to fail']), P.s16a(SN['16a One rule for everything']), P.s16b(SN['16b One judge per check']),
+    N.demo_title(),
     P.s17(SN['17 Many test cases']), P.s17a(SN['17a Where errors come from']), SN['18 Choosing a model'].replace('background:#e9e6dd;color:#1b1a17;">CLOSED<', 'background:#495057;color:#fff;">CLOSED<').replace('>OPEN SOURCE<', '>OPEN<'), SN['20 Ship with confidence'],
     SN['21 Something fishy'], SN['21a Judges make mistakes'], 
-    P.s21b(SC['21b Human labels']), mark_ui(SC['Measure alignment']), mark_ui(SC['21d Tune the judge']), SC['21b2 Evaluate the evaluator'],
-    fix_recap(SC['22 Recap']), fix_maisha(SC['Noora and Intelehealth'].replace('LLM judges score open-ended responses', 'LLM judges score free-text replies').replace('#b44a06', '#9A7003')), SC['23 Calibrate'], N.demo_title(), SC['23a Open source'].replace('Join our WhatsApp', 'Join the WhatsApp'),
+    P.s21b(SC['21b Human labels']), mark_ui(SC['Measure alignment']), mark_ui(SC['21d Tune the judge']), SC['21b2 Evaluate the evaluator'], SC['Monitor live'],
+    fix_recap(SC['22 Recap']), fix_maisha(SC['Noora and Intelehealth'].replace('LLM judges score open-ended responses', 'LLM judges score free-text replies').replace('#b44a06', '#9A7003')), SC['23 Calibrate'], SC['23a Open source'].replace('Join our WhatsApp', 'Join the WhatsApp'),
     # Part 3: demo
     N.resources([(qr_uuid('qr_playbook'), '4-level evaluation framework', 'eval.playbook.org.ai', '#1f5fd1'), (qr_uuid('qr_calibrate'), 'Calibrate', 'calibrate.artpark.ai', '#1a7f37')]),
     N.thank_you(logos),
 ]
 tpl = head + '\n'.join(order) + tail
+import re as _re
+tpl = _re.sub(r'<title>.*?<\\u002Ftitle>|<title>.*?</title>', '<title>Navigating Challenges in Evaluating Health AI for Impact</title>', tpl, count=1)
 GELASIO = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gelasio:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500&display=swap">'
 tpl = tpl.replace('</helmet>', GELASIO + '\n</helmet>', 1)
 
