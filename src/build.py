@@ -123,8 +123,7 @@ order = [
     SN['02 The reality'], SN['03 Where we build'],
     fix06(SN['06 AI is non-deterministic']), SN['07 Next-word guessing'],
     N.why_fail(),
-    N.framework(), N.noora(), N.feedback(),
-    N.dev_outcomes(),
+    N.framework(), N.noora(), N.dev_outcomes(), N.feedback(),
     # Part 2: Calibrate talk slides reused as-is (original screenshots)
     N.level1_divider(),
     fix08(SN['08 Two kinds of output']),
