@@ -190,9 +190,9 @@ def why_fail():
 def framework():
     # master-deck design (dark columns, serif), rebuilt as crisp HTML
     cols = [("#1f2b4a", "#c49a3c", "L1", "Model<br>Evaluation", "Does the AI system perform as intended?", "Checked before every change goes live"),
-            ("#233a2d", "#5fae7e", "L2", "Product<br>Evaluation", "Does the overall product engage and retain users?", "Read from product data every week"),
-            ("#361d3a", "#b07cc6", "L3", "User<br>Evaluation", "Does product usage change how users are thinking, feeling, and behaving?", "Early signals we can track without waiting for the RCT"),
-            ("#3a1f14", "#d97a4a", "L4", "Impact<br>Evaluation", "Does product usage improve development outcomes?", "Needs an RCT and takes years")]
+            ("#233a2d", "#5fae7e", "L2", "Product<br>Evaluation", "Does the overall product engage and retain users?", "Monitored on production every week"),
+            ("#361d3a", "#b07cc6", "L3", "User<br>Evaluation", "Does product usage change how users are thinking, feeling, and behaving?", "Early signals that don't need an RCT"),
+            ("#3a1f14", "#d97a4a", "L4", "Impact<br>Evaluation", "Does product usage improve development outcomes?", "Needs an RCT and can often take years")]
     serif = "Gelasio,Georgia,serif"
     cards = []
     for k, (bg, ac, L, n, q, o) in enumerate(cols):
@@ -295,10 +295,16 @@ def why_hard():
     return sec("Why Level 1 is hard", "Four problems we see in every team. The rest of this section shows how to fix each one.", BG, body)
 
 
-def demo_title():
-    style = ("box-sizing:border-box;padding:0 160px;display:flex;flex-direction:column;justify-content:center;"
+def demo_title(qr=None):
+    style = ("box-sizing:border-box;padding:0 160px;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:80px;"
              "background:#1f2a4d;color:#ffffff;font-family:'Bricolage Grotesque',sans-serif;")
-    body = "  <div style=\"font:800 220px/1 'Bricolage Grotesque',sans-serif;color:#ffffff;\">Demo</div>"
+    card = ""
+    if qr:
+        card = (f'<div data-ui="1" style="background:#ffffff;border-radius:28px;padding:48px 56px;display:flex;flex-direction:column;align-items:center;gap:24px;color:#1b1a17;">'
+                f'<div style="font:700 56px/1.1 Gelasio,Georgia,serif;color:#003366;">Talk to Lantern</div>'
+                f'<img src="{qr}" alt="QR code to chat with Lantern" style="width:420px;height:420px;display:block;">'
+                f'<a href="https://calibrate.artpark.ai/public/chat/5048034c-c262-49e2-8e44-741893a10588" target="_blank" style="font:600 22px/1.3 Gelasio,Georgia,serif;color:#003366;text-align:center;max-width:520px;word-break:break-all;">calibrate.artpark.ai/public/chat/5048034c-c262-49e2-8e44-741893a10588</a></div>')
+    body = "  <div style=\"font:800 220px/1 'Bricolage Grotesque',sans-serif;color:#ffffff;\">Demo</div>" + card
     return sec("Demo", "Live demo: Lantern queries, add failures to Calibrate, fix the knowledge base, re-run.", style, body)
 
 

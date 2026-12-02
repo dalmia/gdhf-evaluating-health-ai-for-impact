@@ -130,7 +130,7 @@ order = [
     P.s11a(SN['11a Define the test']), P.s11(SN['11 Tool call single turn']), P.s12(SN['12 Tool call multi-turn']),
     P.s13(SN['13 Free text']), P.s14(SN['14 Manual review']), P.s15(SN['15 LLM judge']),
     P.s15a(SN['15a Judge passes']), P.s15b(SN['15b Judge fails']),
-    N.demo_title(),
+    N.demo_title(qr_uuid('qr_lantern')),
     P.s17(SN['17 Many test cases']), P.s17a(SN['17a Where errors come from']), SN['18 Choosing a model'].replace('background:#e9e6dd;color:#1b1a17;">CLOSED<', 'background:#495057;color:#fff;">CLOSED<').replace('>OPEN SOURCE<', '>OPEN<'), SN['20 Ship with confidence'],
     SN['21 Something fishy'], SN['21a Judges make mistakes'], 
     P.s21b(SC['21b Human labels']), mark_ui(SC['Measure alignment']), mark_ui(SC['21d Tune the judge']), SC['21b2 Evaluate the evaluator'], SC['Monitor live'],
