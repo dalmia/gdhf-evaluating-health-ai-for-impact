@@ -39,9 +39,9 @@ def s08(s):
 
 def tail_tokens(tail):
     tail = rep(tail, "reply = ['Please', ' tell', ' me', ' your', ' phone', ' number'];",
-               "reply = ['Please', ' go', ' to', ' the', ' hospital', ' now'];")
+               "reply = ['Your', ' cab', ' to', ' the', ' airport', ' is', ' booked', ' for', ' 6', ' am'];")
     tail = rep(tail, """tool = ['{"', 'tool', '":', ' "', 'web', '_search', '",', ' "', 'arguments', '":', ' {"', 'query', '":', ' "', 'nearest', ' hospital', ' open', ' now', '"}}'];""",
-               """tool = ['{"', 'tool', '":', ' "', 'emergency', '_check', '",', ' "', 'arguments', '":', ' {"', 'is', '_emergency', '":', ' true', '}}'];""")
+               """tool = ['{"', 'tool', '":', ' "', 'book', '_cab', '",', ' "', 'to', '":', ' "', 'Airport', '",', ' "', 'time', '":', ' "', '6', ':00', ' AM', '"}'];""")
     return tail
 
 

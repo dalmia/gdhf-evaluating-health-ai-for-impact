@@ -327,3 +327,39 @@ def resources(qrs):
     body = (f'  <div style="{H}">Resources</div>\n'
             f'  <div style="flex:1;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:80px;padding:0 120px;align-content:center;">{cards}</div>')
     return sec("Resources", "Scan to read the 4-level evaluation framework playbook, and to try Calibrate.", BG, body)
+
+
+def two_kinds():
+    # structured output first, then free text; stacked rows so it does not read as the left/right of the next slide
+    BOX = ("background:#f6f3ea;border:2px dashed #1b1a17;border-radius:14px;padding:20px 22px;min-height:130px;box-sizing:border-box;"
+           "display:flex;flex-wrap:wrap;align-content:flex-start;align-items:center;row-gap:8px;")
+    def card(shadow, pill_bg, pill, title, desc, check, tokens, tokfont):
+        return f'''    <div style="background:#fff;border:3px solid #1b1a17;border-radius:24px;box-shadow:10px 10px 0 {shadow};padding:40px 48px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:56px;align-items:center;">
+      <div style="display:flex;flex-direction:column;gap:18px;">
+        <div style="align-self:flex-start;background:{pill_bg};color:#fff;border-radius:999px;padding:10px 20px;font:600 28px/1 'IBM Plex Mono',monospace;">{pill}</div>
+        <div style="font:800 64px/1 'Bricolage Grotesque',sans-serif;letter-spacing:-2px;">{title}</div>
+        <div style="font:500 34px/1.3 'Bricolage Grotesque',sans-serif;text-wrap:pretty;">{desc}</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:20px;">
+        <div style="{BOX}"><sc-for list="{{{{ {tokens} }}}}" as="t" hint-placeholder-count="4"><span style="white-space:pre;font:{tokfont};background:{{{{ t.bg }}}};border-radius:6px;padding:4px 1px;">{{{{ t.text }}}}</span></sc-for><span style="display:inline-block;width:3px;height:38px;background:#1b1a17;margin-left:3px;opacity:{{{{ caret }}}};"></span></div>
+        <div style="font:600 32px/1.3 'Bricolage Grotesque',sans-serif;">{check}</div>
+      </div>
+    </div>'''
+    tool = card("#1b1a17", "#1b1a17", "structured output", "Tool call",
+                "Fills in a fixed form so another system can act. “Book a cab to the airport at 6 am” becomes:",
+                "Checked by exact match: is every field exactly right?", "toolTokens", "500 34px/1.3 'IBM Plex Mono',monospace")
+    reply = card("#1f5fd1", "#1f5fd1", "free text", "Reply",
+                 "What the agent says back to the user, in plain language",
+                 "Checked by rules: many right answers, so does it meet our criteria?", "replyTokens", "600 42px/1.25 'Bricolage Grotesque',sans-serif")
+    body = f'''  <div style="font:800 96px/1.02 'Bricolage Grotesque',sans-serif;letter-spacing:-3px;">Agents produce only two kinds of output</div>
+  <div style="font:500 44px/1.3 'Bricolage Grotesque',sans-serif;">Every type of agent outputs one of these at each step, one token at a time</div>
+  <div style="flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:40px;">
+{tool}
+{reply}
+  </div>'''
+    notes = ("A tool call is the agent filling in a fixed form, like a cab booking: destination and time. "
+             "Because the form is fixed, we can check it by exact match. A reply is free text: there are many right ways to say it, "
+             "so we check it against rules or criteria instead.")
+    style = ("box-sizing:border-box;padding:84px 120px 90px;display:flex;flex-direction:column;gap:28px;background-color:#f6f3ea;"
+             "color:#1b1a17;font-family:'Bricolage Grotesque',sans-serif;")
+    return f'<section data-label="08 Two kinds of output" data-speaker-notes="{notes}" style="{style}">\n{body}\n</section>'

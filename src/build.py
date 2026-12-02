@@ -126,7 +126,7 @@ order = [
     N.framework(), N.noora(), N.dev_outcomes(), N.feedback(),
     # Part 2: Calibrate talk slides reused as-is (original screenshots)
     N.level1_divider(),
-    fix08(SN['08 Two kinds of output']),
+    N.two_kinds(),
     P.s11a(SN['11a Define the test']), P.s11(SN['11 Tool call single turn']), P.s12(SN['12 Tool call multi-turn']),
     P.s13(SN['13 Free text']), P.s14(SN['14 Manual review']), P.s15(SN['15 LLM judge']),
     P.s15a(SN['15a Judge passes']), P.s15b(SN['15b Judge fails']),
