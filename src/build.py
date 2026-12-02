@@ -128,7 +128,7 @@ def step1_only(s):
     return s.replace('data-label="11a Define the test"', 'data-label="11a Define the test (input)"', 1)
 
 order = [
-    N.title(logos),
+    N.transition([u for u, a, h in logos if a == 'The Agency Fund'][0]),
     SN['02 The reality'], SN['03 Where we build'],
     fix06(SN['06 AI is non-deterministic']), SN['07 Next-word guessing'],
     N.why_fail(),
