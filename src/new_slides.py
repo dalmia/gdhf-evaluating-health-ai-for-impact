@@ -342,7 +342,6 @@ def two_kinds():
       </div>
       <div style="display:flex;flex-direction:column;gap:20px;">
         <div style="{BOX}"><sc-for list="{{{{ {tokens} }}}}" as="t" hint-placeholder-count="4"><span style="white-space:pre;font:{tokfont};background:{{{{ t.bg }}}};border-radius:6px;padding:4px 1px;">{{{{ t.text }}}}</span></sc-for><span style="display:inline-block;width:3px;height:38px;background:#1b1a17;margin-left:3px;opacity:{{{{ caret }}}};"></span></div>
-        <div style="font:600 32px/1.3 'Bricolage Grotesque',sans-serif;">{check}</div>
       </div>
     </div>'''
     tool = card("#1b1a17", "#1b1a17", "structured output", "Tool call",
@@ -358,8 +357,7 @@ def two_kinds():
 {reply}
   </div>'''
     notes = ("A tool call is the agent filling in a fixed form, like a cab booking: destination and time. "
-             "Because the form is fixed, we can check it by exact match. A reply is free text: there are many right ways to say it, "
-             "so we check it against rules or criteria instead.")
+             "A reply is free text said back to the user.")
     style = ("box-sizing:border-box;padding:84px 120px 90px;display:flex;flex-direction:column;gap:28px;background-color:#f6f3ea;"
              "color:#1b1a17;font-family:'Bricolage Grotesque',sans-serif;")
     return f'<section data-label="08 Two kinds of output" data-speaker-notes="{notes}" style="{style}">\n{body}\n</section>'
