@@ -301,7 +301,7 @@ def demo_title(qr=None):
     card = ""
     if qr:
         card = (f'<div data-ui="1" style="background:#ffffff;border-radius:28px;padding:48px 56px;display:flex;flex-direction:column;align-items:center;gap:24px;color:#1b1a17;">'
-                f'<div style="font:700 56px/1.1 Gelasio,Georgia,serif;color:#003366;">Talk to Lantern</div>'
+                f'<div style="font:700 52px/1.15 Gelasio,Georgia,serif;color:#003366;text-align:center;max-width:520px;">Evaluate and improve a chatbot live</div>'
                 f'<img src="{qr}" alt="QR code to chat with Lantern" style="width:420px;height:420px;display:block;">'
                 f'<a href="https://calibrate.artpark.ai/public/chat/5048034c-c262-49e2-8e44-741893a10588" target="_blank" style="font:600 22px/1.3 Gelasio,Georgia,serif;color:#003366;text-align:center;max-width:520px;word-break:break-all;">calibrate.artpark.ai/public/chat/5048034c-c262-49e2-8e44-741893a10588</a></div>')
     body = "  <div style=\"font:800 220px/1 'Bricolage Grotesque',sans-serif;color:#ffffff;\">Demo</div>" + card
@@ -345,7 +345,7 @@ def two_kinds():
       </div>
     </div>'''
     tool = card("#1b1a17", "#1b1a17", "structured output", "Tool call",
-                "Fills in a fixed form so another system can act. “Book a cab to the airport at 6 am” becomes:",
+                "Fetch information or take an action, e.g. book a cab to the airport at 6 am",
                 "Checked by exact match: is every field exactly right?", "toolTokens", "500 34px/1.3 'IBM Plex Mono',monospace")
     reply = card("#1f5fd1", "#1f5fd1", "free text", "Reply",
                  "What the agent says back to the user, in plain language",
@@ -356,7 +356,7 @@ def two_kinds():
 {tool}
 {reply}
   </div>'''
-    notes = ("A tool call is the agent filling in a fixed form, like a cab booking: destination and time. "
+    notes = ("A tool call fetches information or takes an action, like booking a cab. "
              "A reply is free text said back to the user.")
     style = ("box-sizing:border-box;padding:84px 120px 90px;display:flex;flex-direction:column;gap:28px;background-color:#f6f3ea;"
              "color:#1b1a17;font-family:'Bricolage Grotesque',sans-serif;")

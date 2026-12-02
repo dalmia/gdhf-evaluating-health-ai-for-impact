@@ -1,3 +1,4 @@
+import re
 import json, re, sys, uuid, base64, os
 sys.path.insert(0, os.path.dirname(__file__))
 import new_slides as N
@@ -118,6 +119,14 @@ def fix06(s):
     s = s.replace("grid-template-columns:1.3fr 70px 290px 70px 1fr;align-items:center;", "grid-template-columns:1.3fr 80px 300px 80px 1.1fr;align-items:center;padding-bottom:110px;")
     return s
 
+
+def step1_only(s):
+    # first build of the slide: show only the input panel; the next slide adds the expected output
+    m = re.search(r'(\n    <div style=")([^"]*)("[^>]*>\n      <div style="[^"]*"><div style="[^"]*">2</div>)', s)
+    assert m, 'step-2 column not found'
+    s = s[:m.start()] + m.group(1) + m.group(2) + ';visibility:hidden' + m.group(3) + s[m.end():]
+    return s.replace('data-label="11a Define the test"', 'data-label="11a Define the test (input)"', 1)
+
 order = [
     N.title(logos),
     SN['02 The reality'], SN['03 Where we build'],
@@ -127,7 +136,7 @@ order = [
     # Part 2: Calibrate talk slides reused as-is (original screenshots)
     N.level1_divider(),
     N.two_kinds(),
-    P.s11a(SN['11a Define the test']), P.s11(SN['11 Tool call single turn']), P.s12(SN['12 Tool call multi-turn']),
+    step1_only(P.s11a(SN['11a Define the test'])), P.s11a(SN['11a Define the test']), P.s11(SN['11 Tool call single turn']), P.s12(SN['12 Tool call multi-turn']),
     P.s13(SN['13 Free text']), P.s14(SN['14 Manual review']), P.s15(SN['15 LLM judge']),
     P.s15a(SN['15a Judge passes']), P.s15b(SN['15b Judge fails']),
     N.demo_title(qr_uuid('qr_lantern')),
@@ -141,7 +150,7 @@ order = [
 ]
 tpl = head + '\n'.join(order) + tail
 import re as _re
-tpl = _re.sub(r'<title>.*?<\\u002Ftitle>|<title>.*?</title>', '<title>Navigating Challenges in Evaluating Health AI for Impact</title>', tpl, count=1)
+tpl = _re.sub(r'<title>.*?<\\u002Ftitle>|<title>.*?</title>', '<title>Calibrate talk @GDHF with J-PAL and APHRC</title>', tpl, count=1)
 GELASIO = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gelasio:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500&display=swap">'
 tpl = tpl.replace('</helmet>', GELASIO + '\n</helmet>', 1)
 
@@ -171,14 +180,14 @@ def enc(o):
 out = base
 m = part(out, 'manifest'); out = out[:m.start(2)] + enc(keep) + out[m.end(2):]
 m = part(out, 'template'); out = out[:m.start(2)] + enc(tpl) + out[m.end(2):]
-out = re.sub(r'<title>[^<]*</title>', '<title>Navigating Challenges in Evaluating Health AI for Impact</title>', out, count=1)
+out = re.sub(r'<title>[^<]*</title>', '<title>Calibrate talk @GDHF with J-PAL and APHRC</title>', out, count=1)
 open('/home/claude/build/index.html', 'w').write(out)
 import af_theme
 tpl_af = af_theme.af(tpl, logos[2][0])
 out2 = base
 m = part(out2, 'manifest'); out2 = out2[:m.start(2)] + enc(keep) + out2[m.end(2):]
 m = part(out2, 'template'); out2 = out2[:m.start(2)] + enc(tpl_af) + out2[m.end(2):]
-out2 = re.sub(r'<title>[^<]*</title>', '<title>Navigating Challenges in Evaluating Health AI for Impact (Agency Fund style)</title>', out2, count=1)
+out2 = re.sub(r'<title>[^<]*</title>', '<title>Calibrate talk @GDHF with J-PAL and APHRC</title>', out2, count=1)
 out2 = out2.replace('background: #faf9f5', 'background: #F8F9FA').replace('background:#faf9f5', 'background:#F8F9FA')
 open('/home/claude/build/index-af.html', 'w').write(out2)
 print('slides', len(order), 'MB', round(len(out) / 1e6, 2), 'manifest', len(keep), '/', len(man))
