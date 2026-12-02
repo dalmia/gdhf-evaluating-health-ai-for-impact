@@ -301,9 +301,9 @@ def demo_title(qr=None):
     card = ""
     if qr:
         card = (f'<div data-ui="1" style="background:#ffffff;border-radius:28px;padding:48px 56px;display:flex;flex-direction:column;align-items:center;gap:24px;color:#1b1a17;">'
-                f'<div style="font:700 52px/1.15 Gelasio,Georgia,serif;color:#003366;text-align:center;max-width:520px;">Evaluate and improve a chatbot live</div>'
+                f'<div style="font:700 52px/1.15 Gelasio,Georgia,serif;color:#003366;text-align:center;max-width:640px;">Evaluate and improve a chatbot live</div>'
                 f'<img src="{qr}" alt="QR code to chat with Lantern" style="width:420px;height:420px;display:block;">'
-                f'<a href="https://calibrate.artpark.ai/public/chat/5048034c-c262-49e2-8e44-741893a10588" target="_blank" style="font:600 22px/1.3 Gelasio,Georgia,serif;color:#003366;text-align:center;max-width:520px;word-break:break-all;">calibrate.artpark.ai/public/chat/5048034c-c262-49e2-8e44-741893a10588</a></div>')
+                f'<a href="https://calibrate.artpark.ai/public/chat/5048034c-c262-49e2-8e44-741893a10588" target="_blank" style="font:600 22px/1.3 Gelasio,Georgia,serif;color:#003366;text-align:center;max-width:640px;word-break:break-all;">calibrate.artpark.ai/public/chat/5048034c-c262-49e2-8e44-741893a10588</a></div>')
     body = "  <div style=\"font:800 220px/1 'Bricolage Grotesque',sans-serif;color:#ffffff;\">Demo</div>" + card
     return sec("Demo", "Live demo: Lantern queries, add failures to Calibrate, fix the knowledge base, re-run.", style, body)
 
@@ -331,32 +331,37 @@ def resources(qrs):
 
 def two_kinds():
     # structured output first, then free text; stacked rows so it does not read as the left/right of the next slide
-    BOX = ("background:#f6f3ea;border:2px dashed #1b1a17;border-radius:14px;padding:20px 22px;min-height:130px;box-sizing:border-box;"
-           "display:flex;flex-wrap:wrap;align-content:flex-start;align-items:center;row-gap:8px;")
-    def card(shadow, pill_bg, pill, title, desc, check, tokens, tokfont):
-        return f'''    <div style="background:#fff;border:3px solid #1b1a17;border-radius:24px;box-shadow:10px 10px 0 {shadow};padding:40px 48px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:56px;align-items:center;">
-      <div style="display:flex;flex-direction:column;gap:18px;">
+    BOX = ("background:#f6f3ea;border:2px dashed #1b1a17;border-radius:14px;padding:16px 22px;min-height:90px;box-sizing:border-box;"
+           "display:flex;flex-wrap:wrap;align-content:flex-start;align-items:center;row-gap:6px;")
+    def tokbox(var, font):
+        return (f'<div style="{BOX}"><sc-for list="{{{{ {var} }}}}" as="t" hint-placeholder-count="4"><span style="white-space:pre;font:{font};background:{{{{ t.bg }}}};border-radius:6px;padding:4px 1px;">{{{{ t.text }}}}</span></sc-for>'
+                f'<span style="display:inline-block;width:3px;height:34px;background:#1b1a17;margin-left:3px;opacity:{{{{ caret }}}};"></span></div>')
+    def ex(label, var, font):
+        return f'<div style="display:flex;flex-direction:column;gap:10px;"><div style="font:600 28px/1.25 \'Bricolage Grotesque\',sans-serif;">{label}</div>{tokbox(var, font)}</div>'
+    def card(shadow, pill_bg, pill, title, desc, examples):
+        return f'''    <div style="background:#fff;border:3px solid #1b1a17;border-radius:24px;box-shadow:10px 10px 0 {shadow};padding:34px 48px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:56px;align-items:center;">
+      <div style="display:flex;flex-direction:column;gap:16px;">
         <div style="align-self:flex-start;background:{pill_bg};color:#fff;border-radius:999px;padding:10px 20px;font:600 28px/1 'IBM Plex Mono',monospace;">{pill}</div>
-        <div style="font:800 64px/1 'Bricolage Grotesque',sans-serif;letter-spacing:-2px;">{title}</div>
-        <div style="font:500 34px/1.3 'Bricolage Grotesque',sans-serif;text-wrap:pretty;">{desc}</div>
+        <div style="font:800 60px/1.05 'Bricolage Grotesque',sans-serif;letter-spacing:-2px;">{title}</div>
+        <div style="font:500 32px/1.3 'Bricolage Grotesque',sans-serif;text-wrap:pretty;">{desc}</div>
       </div>
-      <div style="display:flex;flex-direction:column;gap:20px;">
-        <div style="{BOX}"><sc-for list="{{{{ {tokens} }}}}" as="t" hint-placeholder-count="4"><span style="white-space:pre;font:{tokfont};background:{{{{ t.bg }}}};border-radius:6px;padding:4px 1px;">{{{{ t.text }}}}</span></sc-for><span style="display:inline-block;width:3px;height:38px;background:#1b1a17;margin-left:3px;opacity:{{{{ caret }}}};"></span></div>
-      </div>
+      <div style="display:flex;flex-direction:column;gap:22px;">{examples}</div>
     </div>'''
-    tool = card("#1b1a17", "#1b1a17", "structured output", "Tool call",
-                "Fetch information or take an action, e.g. book a cab to the airport at 6 am",
-                "Checked by exact match: is every field exactly right?", "toolTokens", "500 34px/1.3 'IBM Plex Mono',monospace")
+    mono = "500 30px/1.3 'IBM Plex Mono',monospace"
+    tool = card("#1b1a17", "#1b1a17", "structured output", "Tool call or data extraction",
+                "Fetch information, take an action, or pull structured data out of text",
+                ex("Tool call: “Book a cab to the airport at 6 am”", "toolTokens", mono)
+                + ex("Extraction: “My name is Priya and I am 28”", "extractTokens", mono))
     reply = card("#1f5fd1", "#1f5fd1", "free text", "Reply",
                  "What the agent says back to the user, in plain language",
-                 "Checked by rules: many right answers, so does it meet our criteria?", "replyTokens", "600 42px/1.25 'Bricolage Grotesque',sans-serif")
+                 tokbox("replyTokens", "600 40px/1.25 'Bricolage Grotesque',sans-serif"))
     body = f'''  <div style="font:800 96px/1.02 'Bricolage Grotesque',sans-serif;letter-spacing:-3px;">Agents produce only two kinds of output</div>
   <div style="font:500 44px/1.3 'Bricolage Grotesque',sans-serif;">Every type of agent outputs one of these at each step, one token at a time</div>
-  <div style="flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:40px;">
+  <div style="flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:36px;">
 {tool}
 {reply}
   </div>'''
-    notes = ("A tool call fetches information or takes an action, like booking a cab. "
+    notes = ("Structured output: the agent either calls a tool, like booking a cab, or extracts structured data from text, like a name and age. "
              "A reply is free text said back to the user.")
     style = ("box-sizing:border-box;padding:84px 120px 90px;display:flex;flex-direction:column;gap:28px;background-color:#f6f3ea;"
              "color:#1b1a17;font-family:'Bricolage Grotesque',sans-serif;")

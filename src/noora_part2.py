@@ -41,7 +41,9 @@ def tail_tokens(tail):
     tail = rep(tail, "reply = ['Please', ' tell', ' me', ' your', ' phone', ' number'];",
                "reply = ['Your', ' cab', ' to', ' the', ' airport', ' is', ' booked', ' for', ' 6', ' am'];")
     tail = rep(tail, """tool = ['{"', 'tool', '":', ' "', 'web', '_search', '",', ' "', 'arguments', '":', ' {"', 'query', '":', ' "', 'nearest', ' hospital', ' open', ' now', '"}}'];""",
-               """tool = ['{"', 'tool', '":', ' "', 'book', '_cab', '",', ' "', 'to', '":', ' "', 'Airport', '",', ' "', 'time', '":', ' "', '6', ':00', ' AM', '"}'];""")
+               """tool = ['{"', 'tool', '":', ' "', 'book', '_cab', '",', ' "', 'to', '":', ' "', 'Airport', '",', ' "', 'time', '":', ' "', '6', ':00', ' AM', '"}'];""" + """\n  extract = ['{"', 'name', '":', ' "', 'Priya', '",', ' "', 'age', '":', ' 28', '}'];""")
+    tail = rep(tail, "toolTokens: this.toks(this.tool, Math.min(n, this.tool.length)),",
+               "toolTokens: this.toks(this.tool, Math.min(n, this.tool.length)),\n      extractTokens: this.toks(this.extract, Math.min(n, this.extract.length)),")
     return tail
 
 
