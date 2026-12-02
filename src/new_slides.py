@@ -372,7 +372,5 @@ def transition(af_logo):
     # hand-over slide after the fireside chat; the joint intro deck already has the session title
     style = ("box-sizing:border-box;padding:0 160px;display:flex;flex-direction:column;justify-content:center;gap:56px;"
              "background:#1f2a4d;color:#ffffff;font-family:'Bricolage Grotesque',sans-serif;")
-    body = (f"  <div style=\"font:800 120px/1.1 'Bricolage Grotesque',sans-serif;color:#ffffff;max-width:1500px;\">How do you know your AI works before you test its impact?</div>\n"
-            f"  <div style=\"font:500 48px/1.3 'Bricolage Grotesque',sans-serif;color:#ffffff;\">Aman Dalmia, The Agency Fund</div>\n"
-            f"  <div style=\"align-self:flex-start;background:#ffffff;border-radius:20px;padding:28px 44px;\"><img src=\"{af_logo}\" alt=\"The Agency Fund\" style=\"height:110px;display:block;\"></div>")
+    body = "  <div style=\"font:800 120px/1.1 'Bricolage Grotesque',sans-serif;color:#ffffff;max-width:1500px;\">A framework for evaluating AI products in the social sector</div>"
     return sec("Transition", "Hand-over from the fireside chat to the Agency Fund section.", style, body)
